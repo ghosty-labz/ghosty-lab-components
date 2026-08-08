@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "@ghosty-lab/ui/styles.css";
+
+/* Let Tailwind see the utility classes used inside the component library. */
+@source "../../../../packages/ui/src";
+
+html,
+body {
+  @apply bg-ghost-50 text-ghost-900;
+}

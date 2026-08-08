@@ -1,0 +1,20 @@
+/*
+ * Design tokens for @ghosty-lab/ui.
+ * Consumers import this once, then point Tailwind at the component source:
+ *
+ *   @import "tailwindcss";
+ *   @import "@ghosty-lab/ui/styles.css";
+ *   @source "../../node_modules/@ghosty-lab/ui/dist";
+ */
+@theme {
+  --color-ghost-50: oklch(0.98 0.005 285);
+  --color-ghost-100: oklch(0.95 0.01 285);
+  --color-ghost-200: oklch(0.89 0.015 285);
+  --color-ghost-400: oklch(0.68 0.04 285);
+  --color-ghost-600: oklch(0.52 0.12 285);
+  --color-ghost-700: oklch(0.44 0.14 285);
+  --color-ghost-900: oklch(0.24 0.06 285);
+  --color-ghost-950: oklch(0.16 0.04 285);
+
+  --radius-ghost: 0.625rem;
+}
