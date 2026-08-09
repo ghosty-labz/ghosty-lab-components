@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes } from "react";
+import { Button as BaseButton } from "@base-ui/react/button";
 import { cn } from "../lib/cn.js";
 
 const variants = {
@@ -19,11 +19,18 @@ const sizes = {
 export type ButtonVariant = keyof typeof variants;
 export type ButtonSize = keyof typeof sizes;
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+/** The state Base UI exposes to `className` / `style` / `render` callbacks. */
+export type ButtonState = BaseButton.State;
+
+export interface ButtonProps extends BaseButton.Props {
   variant?: ButtonVariant;
   size?: ButtonSize;
 }
 
+/**
+ * A button built on Base UI's unstyled `Button`, so it keeps that component's
+ * disabled/focus handling and its `render` prop for composing with links.
+ */
 export function Button({
   variant = "primary",
   size = "md",
@@ -32,16 +39,18 @@ export function Button({
   ...props
 }: ButtonProps) {
   return (
-    <button
+    <BaseButton
       type={type}
-      className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-ghost font-medium",
-        "transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
-        "disabled:pointer-events-none disabled:opacity-50",
-        variants[variant],
-        sizes[size],
-        className,
-      )}
+      className={(state) =>
+        cn(
+          "inline-flex items-center justify-center gap-2 rounded-ghost font-medium",
+          "transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
+          "data-disabled:pointer-events-none data-disabled:opacity-50",
+          variants[variant],
+          sizes[size],
+          typeof className === "function" ? className(state) : className,
+        )
+      }
       {...props}
     />
   );
