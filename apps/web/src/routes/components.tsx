@@ -26,11 +26,40 @@ function Components() {
       </section>
 
       <section className="space-y-4">
+        <h2 className="text-xl font-semibold text-ghost-950">
+          Rendering as another element
+        </h2>
+        <Card className="flex flex-wrap items-center gap-3">
+          <Button nativeButton={false} render={<a href="https://base-ui.com" />}>
+            Anchor
+          </Button>
+          <Button
+            variant="secondary"
+            render={(props, state) => (
+              <button {...props}>
+                {props.children}
+                {state.disabled ? " (off)" : null}
+              </button>
+            )}
+          >
+            Render callback
+          </Button>
+        </Card>
+      </section>
+
+      <section className="space-y-4">
         <h2 className="text-xl font-semibold text-ghost-950">Card</h2>
         <Card>
           <CardTitle>Card title</CardTitle>
           <CardDescription>
             Cards group related content behind a soft border and shadow.
+          </CardDescription>
+        </Card>
+        <Card render={<section aria-label="Card as a section" />}>
+          <CardTitle render={<h3 />}>Any element you like</CardTitle>
+          <CardDescription>
+            Card is built on Base UI's useRender hook, so every part takes a
+            render prop.
           </CardDescription>
         </Card>
       </section>

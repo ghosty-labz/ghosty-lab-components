@@ -14,9 +14,14 @@ function Home() {
           A React and Tailwind component library, built with tsdown and shown off
           with TanStack Start.
         </p>
-        <Link to="/components">
-          <Button size="lg">Browse components</Button>
-        </Link>
+        {/* `render` swaps the underlying element, so this is a real link. */}
+        <Button
+          size="lg"
+          nativeButton={false}
+          render={<Link to="/components" />}
+        >
+          Browse components
+        </Button>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -29,7 +34,8 @@ function Home() {
         <Card>
           <CardTitle>Tailwind native</CardTitle>
           <CardDescription>
-            Styles are plain utility classes — override any of them with className.
+            Base UI primitives underneath, plain Tailwind utilities on top —
+            override any of them with className.
           </CardDescription>
         </Card>
       </div>

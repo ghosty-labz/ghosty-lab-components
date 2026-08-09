@@ -35,12 +35,16 @@ export function Button({
   variant = "primary",
   size = "md",
   className,
-  type = "button",
+  nativeButton = true,
+  type,
   ...props
 }: ButtonProps) {
   return (
     <BaseButton
-      type={type}
+      nativeButton={nativeButton}
+      // A bare <button> submits its form by default; this library's does not.
+      // Rendered as anything else (a link, say), `type` has no business there.
+      type={type ?? (nativeButton ? "button" : undefined)}
       className={(state) =>
         cn(
           "inline-flex items-center justify-center gap-2 rounded-ghost font-medium",
