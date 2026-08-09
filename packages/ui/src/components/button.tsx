@@ -1,13 +1,18 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import { cn } from "../lib/cn.js";
 
+/*
+ * The brand green is light, so primary takes dark ink rather than white
+ * (12.6:1 against ghost-950, 1.6:1 against white). Focus rings use the -700
+ * step for the same reason: it is the first one that clears 3:1 on a pale page.
+ */
 const variants = {
   primary:
-    "bg-ghost-600 text-white hover:bg-ghost-700 focus-visible:outline-ghost-600",
+    "bg-ghosty-labz-green text-ghost-950 hover:bg-ghosty-labz-green-500 active:bg-ghosty-labz-green-600",
   secondary:
-    "bg-ghost-100 text-ghost-900 hover:bg-ghost-200 focus-visible:outline-ghost-400",
+    "bg-ghost-100 text-ghost-900 hover:bg-ghost-200",
   ghost:
-    "bg-transparent text-ghost-700 hover:bg-ghost-100 focus-visible:outline-ghost-400",
+    "bg-transparent text-ghost-700 hover:bg-ghost-100",
 } as const;
 
 const sizes = {
@@ -49,6 +54,7 @@ export function Button({
         cn(
           "inline-flex items-center justify-center gap-2 rounded-ghost font-medium",
           "transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
+          "focus-visible:outline-ghosty-labz-green-700",
           "data-disabled:pointer-events-none data-disabled:opacity-50",
           variants[variant],
           sizes[size],

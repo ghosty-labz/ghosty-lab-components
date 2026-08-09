@@ -7,6 +7,30 @@
  *   @source "../../node_modules/@ghosty-lab/ui/dist";
  */
 @theme {
+  /*
+   * Brand green. `-400` is the brand color exactly: rgb(157, 227, 80) / #9de350.
+   * The ramp holds its hue (131.2) and varies lightness, so every step is a
+   * shade of the same green rather than a separate color.
+   *
+   * It is a light color — pair fills with `text-ghost-950`, never white
+   * (12.6:1 against the dark ink, 1.6:1 against white). For anything that has
+   * to meet a contrast floor on a pale background — focus rings, icons, text —
+   * start at `-700` (3.3:1) and use `-900` for body-sized text (7.9:1).
+   */
+  --color-ghosty-labz-green-50: oklch(0.975 0.049 131.2);
+  --color-ghosty-labz-green-100: oklch(0.945 0.081 131.2);
+  --color-ghosty-labz-green-200: oklch(0.905 0.123 131.2);
+  --color-ghosty-labz-green-400: oklch(0.841 0.19 131.2);
+  --color-ghosty-labz-green-500: oklch(0.775 0.194 131.2);
+  --color-ghosty-labz-green-600: oklch(0.7 0.182 131.2);
+  --color-ghosty-labz-green-700: oklch(0.615 0.16 131.2);
+  --color-ghosty-labz-green-900: oklch(0.43 0.112 131.2);
+  --color-ghosty-labz-green-950: oklch(0.33 0.086 131.2);
+
+  /* Bare alias for the brand color itself, so `bg-ghosty-labz-green` works. */
+  --color-ghosty-labz-green: var(--color-ghosty-labz-green-400);
+
+  /* Neutrals. */
   --color-ghost-50: oklch(0.98 0.005 285);
   --color-ghost-100: oklch(0.95 0.01 285);
   --color-ghost-200: oklch(0.89 0.015 285);

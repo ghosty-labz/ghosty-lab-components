@@ -44,13 +44,25 @@ function RootLayout() {
     <div className="min-h-screen">
       <header className="border-b border-ghost-200">
         <nav className="mx-auto flex max-w-4xl items-center gap-6 px-6 py-4">
-          <Link to="/" className="font-semibold text-ghost-950">
+          <Link
+            to="/"
+            className="flex items-center gap-2 font-semibold text-ghost-950"
+          >
+            <span
+              aria-hidden
+              className="size-2.5 rounded-full bg-ghosty-labz-green"
+            />
             Ghosty Lab
           </Link>
           <Link
             to="/components"
-            className="text-sm text-ghost-600 hover:text-ghost-900"
-            activeProps={{ className: "text-sm text-ghost-900 font-medium" }}
+            className="border-b-2 py-1 text-sm"
+            activeProps={{
+              className: "border-ghosty-labz-green font-medium text-ghost-900",
+            }}
+            inactiveProps={{
+              className: "border-transparent text-ghost-600 hover:text-ghost-900",
+            }}
           >
             Components
           </Link>

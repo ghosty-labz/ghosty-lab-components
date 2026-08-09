@@ -109,8 +109,31 @@ utility can be overridden at the call site:
 <Button className={(state) => (state.disabled ? "grayscale" : "")} />
 ```
 
-Design tokens (the `ghost-*` color ramp, `rounded-ghost`) live in `src/styles.css` as a
-Tailwind v4 `@theme` block.
+### Color
+
+Design tokens live in `src/styles.css` as a Tailwind v4 `@theme` block: two color ramps
+and `rounded-ghost`.
+
+**`ghosty-labz-green`** is the brand color — `rgb(157, 227, 80)` / `#9de350`. It is what
+`Button`'s `primary` variant fills with, what the site's active nav link underlines with,
+and what focus rings are drawn in. The bare `ghosty-labz-green` utility is the brand color
+exactly; the numbered steps hold its hue and vary lightness for interaction states:
+
+| Token | Use |
+| --- | --- |
+| `ghosty-labz-green` (= `-400`) | The brand color. Fills, accents. |
+| `-50` / `-100` / `-200` | Tinted backgrounds. |
+| `-500` / `-600` | Hover and active states for a `-400` fill. |
+| `-700` | The lightest step usable for focus rings, borders, and icons (3.3:1 on a pale background). |
+| `-900` / `-950` | Brand-colored text at body size (7.9:1). |
+
+It is a *light* green, which constrains how it can be used: pair fills with
+`text-ghost-950`, never `text-white` — dark ink gives 12.6:1 where white gives 1.6:1 and
+fails WCAG outright. The same goes for anything that must clear a contrast floor against
+the page: start at `-700`, not at the brand color itself.
+
+**`ghost-*`** is the neutral ramp — page background, borders, body text, and the
+`secondary` and `ghost` button variants.
 
 Because Tailwind generates CSS by scanning source files, an app consuming this library
 must point Tailwind at the component source. `apps/web/src/styles/app.css` shows the
