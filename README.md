@@ -7,7 +7,7 @@ pnpm/Turborepo monorepo.
 
 | Package | Path | Description |
 | --- | --- | --- |
-| `@ghosty-lab/ui` | `packages/ui` | The component library. React 19 + Tailwind v4, bundled with tsdown. |
+| `@ghosty-lab/ui` | `packages/ui` | The component library. Base UI + React 19 + Tailwind v4, bundled with tsdown. |
 | `@ghosty-lab/web` | `apps/web` | The showcase site, built with TanStack Start. |
 
 ## Stack
@@ -15,6 +15,7 @@ pnpm/Turborepo monorepo.
 - **[pnpm](https://pnpm.io)** workspaces for package management
 - **[Turborepo](https://turbo.build)** for task orchestration and caching
 - **[tsdown](https://tsdown.dev)** (rolldown) to bundle the library and emit its types
+- **[Base UI](https://base-ui.com)** for the unstyled, accessible component primitives
 - **[React 19](https://react.dev)** + **[Tailwind CSS v4](https://tailwindcss.com)** for the components
 - **[TanStack Start](https://tanstack.com/start)** (Vite 8, SSR) for the website
 - **TypeScript** in strict mode across the workspace
@@ -60,6 +61,37 @@ import { Button, Card, cn } from "@ghosty-lab/ui";
 ```
 
 React and React DOM are peer dependencies, so consumers bring their own copy.
+[`@base-ui/react`](https://base-ui.com) is a regular dependency — it is bundled into the
+dependency tree, not something consumers install themselves.
+
+### Base UI underneath
+
+Components are thin, styled wrappers around [Base UI](https://base-ui.com) primitives
+rather than hand-rolled markup, so keyboard behavior, focus management, and ARIA come
+from a library that is tested against those cases. Two consequences worth knowing:
+
+**Every component takes a `render` prop.** It replaces the rendered element, which is how
+you compose a component with a router link without nesting a `<button>` inside an `<a>`:
+
+```tsx
+<Button nativeButton={false} render={<Link to="/components" />}>Browse</Button>
+```
+
+Pass `nativeButton={false}` whenever `render` produces something other than a `<button>`,
+so Base UI adds the `role` and keyboard handling that element is missing. `render` also
+accepts a callback that receives the element props and the component state:
+
+```tsx
+<Button render={(props, state) => <button {...props} data-loading={state.disabled} />} />
+```
+
+**State shows up as `data-*` attributes.** A disabled `Button` carries `data-disabled`,
+which is what the built-in disabled styling keys off — so it applies whether the button is
+natively disabled or `focusableWhenDisabled`.
+
+Base UI has no Card primitive; `Card`, `CardTitle`, and `CardDescription` are built with
+its [`useRender`](https://base-ui.com/react/utils/use-render) hook so they expose the same
+`render` prop as everything else.
 
 ### Styling model
 
@@ -69,6 +101,12 @@ utility can be overridden at the call site:
 
 ```tsx
 <Button variant="secondary" className="w-full rounded-none" />
+```
+
+`className` also accepts Base UI's callback form, for classes that depend on state:
+
+```tsx
+<Button className={(state) => (state.disabled ? "grayscale" : "")} />
 ```
 
 Design tokens (the `ghost-*` color ramp, `rounded-ghost`) live in `src/styles.css` as a
@@ -86,9 +124,12 @@ pattern:
 
 ### Adding a component
 
-1. Create `packages/ui/src/components/<name>.tsx`.
-2. Re-export the component and its prop types from `packages/ui/src/index.ts`.
-3. Add a demo section to `apps/web/src/routes/components.tsx`.
+1. Check whether [Base UI](https://base-ui.com/react/overview/quick-start) has a primitive
+   for it. If it does, wrap that; if it does not, build the element with `useRender` and
+   `mergeProps` so it still accepts a `render` prop.
+2. Create `packages/ui/src/components/<name>.tsx`.
+3. Re-export the component and its prop types from `packages/ui/src/index.ts`.
+4. Add a demo section to `apps/web/src/routes/components.tsx`.
 
 ## The website
 
